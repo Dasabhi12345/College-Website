@@ -371,7 +371,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     
     // Editor State
     const [editingId, setEditingId] = useState<number | null>(null);
-    const [uniEditorTab, setUniEditorTab] = useState<'basic' | 'media' | 'about' | 'courses' | 'admission' | 'cutoff' | 'placement' | 'ranking' | 'scholarship' | 'faculty' | 'news' | 'hostel' | 'qa' | 'compare' | 'seo'>('basic');
+    const [uniEditorTab, setUniEditorTab] = useState<'basic' | 'media' | 'stats' | 'about' | 'courses' | 'admission' | 'cutoff' | 'placement' | 'ranking' | 'scholarship' | 'faculty' | 'news' | 'hostel' | 'qa' | 'compare' | 'seo'>('basic');
     const [newsEditorTab, setNewsEditorTab] = useState<'content' | 'seo'>('content');
     const [searchQuery, setSearchQuery] = useState('');
 
@@ -1247,6 +1247,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                                     {[
                                                         { id: 'basic', label: 'Basic Info' },
                                                     { id: 'media', label: 'Media' },
+                                                    { id: 'stats', label: 'Ratings & Stats' },
                                                     { id: 'about', label: 'About' },
                                                     { id: 'courses', label: 'Courses' },
                                                     { id: 'admission', label: 'Admission' },
@@ -1294,6 +1295,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">Full Title</label><input className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-sm" value={collegeForm.fullTitle || ''} onChange={e => setCollegeForm({...collegeForm, fullTitle: e.target.value})} /></div>
                                                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">Location</label><input className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-sm" value={collegeForm.location || ''} onChange={e => setCollegeForm({...collegeForm, location: e.target.value})} /></div>
                                                         <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">Accreditation</label><input className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-sm" value={collegeForm.accreditation || ''} onChange={e => setCollegeForm({...collegeForm, accreditation: e.target.value})} /></div>
+                                                        
+                                                        <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">Credential</label><input className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-sm" value={collegeForm.credential || ''} onChange={e => setCollegeForm({...collegeForm, credential: e.target.value})} placeholder="e.g. Degree, Diploma" /></div>
+                                                        <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">Course Level</label><input className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-sm" value={collegeForm.courseLevel || ''} onChange={e => setCollegeForm({...collegeForm, courseLevel: e.target.value})} placeholder="e.g. Post Graduate" /></div>
+                                                        <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">Mode of Study</label><input className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-sm" value={collegeForm.modeOfStudy || ''} onChange={e => setCollegeForm({...collegeForm, modeOfStudy: e.target.value})} placeholder="e.g. Online, Regular" /></div>
+                                                        <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">Exams Accepted (Comma separated)</label><input className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-sm" value={collegeForm.examsAccepted?.join(', ') || ''} onChange={e => setCollegeForm({...collegeForm, examsAccepted: e.target.value.split(',').map(s => s.trim()).filter(s => s)})} placeholder="e.g. CAT, MAT, XAT" /></div>
+                                                        <div className="space-y-1 md:col-span-2"><label className="text-xs font-bold text-slate-500 uppercase">Specializations (Comma separated)</label><input className="w-full bg-gray-50 border border-gray-200 rounded p-2 text-sm" value={collegeForm.specialization?.join(', ') || ''} onChange={e => setCollegeForm({...collegeForm, specialization: e.target.value.split(',').map(s => s.trim()).filter(s => s)})} placeholder="e.g. Marketing, Finance, HR" /></div>
+
                                                         <div className="space-y-1 md:col-span-2">
                                                             <label className="text-xs font-bold text-slate-500 uppercase">Brochure (Google Drive Link or Upload)</label>
                                                             <div className="flex gap-2">
@@ -1336,6 +1344,56 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                                 </div>
                                             )}
                                             
+                                            {uniEditorTab === 'stats' && (
+                                                <div className="space-y-6 animate-fadeIn">
+                                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                                        <div className="bg-orange-50/50 p-4 rounded-xl border border-orange-100">
+                                                            <h5 className="text-xs font-black text-orange-600 uppercase mb-4 tracking-widest">Visibility & Popularity</h5>
+                                                            <div className="space-y-4">
+                                                                <div className="space-y-1">
+                                                                    <label className="text-[10px] font-bold text-slate-500 uppercase">Popularity Score (0-100)</label>
+                                                                    <input type="number" className="w-full bg-white border border-gray-200 rounded p-2 text-sm" value={collegeForm.popularityScore || 0} onChange={e => setCollegeForm({...collegeForm, popularityScore: parseInt(e.target.value)})} />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <label className="text-[10px] font-bold text-slate-500 uppercase">CV Score (e.g. 9.5/10)</label>
+                                                                    <input className="w-full bg-white border border-gray-200 rounded p-2 text-sm" value={collegeForm.cvScore || ''} onChange={e => setCollegeForm({...collegeForm, cvScore: e.target.value})} />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div className="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+                                                            <h5 className="text-xs font-black text-blue-600 uppercase mb-4 tracking-widest">Detailed Ratings</h5>
+                                                            <div className="space-y-3">
+                                                                {[
+                                                                    { label: 'Value for Money', key: 'valueRating' },
+                                                                    { label: 'Faculty Quality', key: 'facultyRating' },
+                                                                    { label: 'Placement Success', key: 'placementRating' },
+                                                                    { label: 'Infrastructure', key: 'infrastructureRating' },
+                                                                    { label: 'Campus Life', key: 'campusLifeRating' }
+                                                                ].map(r => (
+                                                                    <div key={r.key} className="flex items-center justify-between gap-4">
+                                                                        <label className="text-[10px] font-bold text-slate-500 uppercase">{r.label}</label>
+                                                                        <input type="number" step="0.1" max="5" min="0" className="w-20 bg-white border border-gray-200 rounded p-1.5 text-xs text-center font-bold" value={collegeForm[r.key as keyof typeof collegeForm] || 0} onChange={e => setCollegeForm({...collegeForm, [r.key]: parseFloat(e.target.value)})} />
+                                                                    </div>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                        <div className="bg-green-50/50 p-4 rounded-xl border border-green-100">
+                                                            <h5 className="text-xs font-black text-green-600 uppercase mb-4 tracking-widest">Financial Stats</h5>
+                                                            <div className="space-y-4">
+                                                                <div className="space-y-1">
+                                                                    <label className="text-[10px] font-bold text-slate-500 uppercase">Numeric Fees (for sorting)</label>
+                                                                    <input type="number" className="w-full bg-white border border-gray-200 rounded p-2 text-sm" value={collegeForm.feesNumeric || 0} onChange={e => setCollegeForm({...collegeForm, feesNumeric: parseInt(e.target.value)})} />
+                                                                </div>
+                                                                <div className="space-y-1">
+                                                                    <label className="text-[10px] font-bold text-slate-500 uppercase">Average Package (LPA)</label>
+                                                                    <input type="number" step="0.1" className="w-full bg-white border border-gray-200 rounded p-2 text-sm" value={collegeForm.averagePackage || 0} onChange={e => setCollegeForm({...collegeForm, averagePackage: parseFloat(e.target.value)})} />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )}
+                                            
                                             {uniEditorTab === 'about' && <RichTextEditor label="About Content" value={collegeForm.aboutContent || ''} onChange={val => setCollegeForm({...collegeForm, aboutContent: val})} />}
                                             {uniEditorTab === 'courses' && <RichTextEditor label="Courses Content" value={collegeForm.coursesContent || ''} onChange={val => setCollegeForm({...collegeForm, coursesContent: val})} />}
                                             {uniEditorTab === 'admission' && <RichTextEditor label="Admission Content" value={collegeForm.admissionContent || ''} onChange={val => setCollegeForm({...collegeForm, admissionContent: val})} />}
@@ -1374,9 +1432,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
                                             <h4 className="font-bold text-slate-800 text-sm mb-4 border-b border-gray-100 pb-2">Key Metrics</h4>
                                             <div className="space-y-4">
-                                                <div><label className="block text-xs font-bold text-slate-500 mb-1">Fees</label><input className="w-full border border-gray-200 rounded p-2 text-sm" value={collegeForm.fees || ''} onChange={e => setCollegeForm({...collegeForm, fees: e.target.value})} placeholder="e.g. ₹ 1.5 Lacs" /></div>
-                                                <div><label className="block text-xs font-bold text-slate-500 mb-1">Rating</label><input className="w-full border border-gray-200 rounded p-2 text-sm" value={collegeForm.rating || ''} onChange={e => setCollegeForm({...collegeForm, rating: e.target.value})} placeholder="4.5" /></div>
-                                                <div><label className="block text-xs font-bold text-slate-500 mb-1">Ownership</label><select className="w-full border border-gray-200 rounded p-2 text-sm" value={collegeForm.ownership || 'Private'} onChange={e => setCollegeForm({...collegeForm, ownership: e.target.value})}><option>Private</option><option>Government</option></select></div>
+                                                <div><label className="block text-xs font-bold text-slate-500 mb-1">Display Fees</label><input className="w-full border border-gray-200 rounded p-2 text-sm" value={collegeForm.fees || ''} onChange={e => setCollegeForm({...collegeForm, fees: e.target.value})} placeholder="e.g. ₹ 1.5 Lacs" /></div>
+                                                <div><label className="block text-xs font-bold text-slate-500 mb-1">Display Rating</label><input className="w-full border border-gray-200 rounded p-2 text-sm" value={collegeForm.rating || ''} onChange={e => setCollegeForm({...collegeForm, rating: e.target.value})} placeholder="4.5" /></div>
+                                                <div><label className="block text-xs font-bold text-slate-500 mb-1">Overall Rating (0-5)</label><input type="number" step="0.1" max="5" min="0" className="w-full border border-gray-200 rounded p-2 text-sm" value={collegeForm.overallRating || 0} onChange={e => setCollegeForm({...collegeForm, overallRating: parseFloat(e.target.value)})} /></div>
+                                                <div><label className="block text-xs font-bold text-slate-500 mb-1">Ownership</label><select className="w-full border border-gray-200 rounded p-2 text-sm" value={collegeForm.ownership || 'Private'} onChange={e => setCollegeForm({...collegeForm, ownership: e.target.value})}><option>Private</option><option>Government</option><option>Public-Private</option></select></div>
                                             </div>
                                         </div>
                                     </div>

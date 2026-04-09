@@ -369,11 +369,7 @@ const ComparePage: React.FC<ComparePageProps> = ({ onBack, onAction, user }) => 
                                 <div className="flex flex-col sm:flex-row gap-5 justify-center">
                                     <button 
                                         onClick={() => {
-                                            if (user) {
-                                                onAction?.('brochure', `Comparison: ${comparisonData.university1} vs ${comparisonData.university2}`, JSON.stringify(comparisonData));
-                                            } else {
-                                                alert("Please login to save your comparison results.");
-                                            }
+                                            onAction?.('brochure', `Comparison: ${comparisonData.university1} vs ${comparisonData.university2}`, JSON.stringify(comparisonData));
                                         }}
                                         className="bg-white text-slate-900 hover:bg-orange-50 px-10 py-4 rounded-2xl font-black transition-all shadow-xl flex items-center justify-center gap-3 group"
                                     >
