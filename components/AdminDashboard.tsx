@@ -1372,7 +1372,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                                                 ].map(r => (
                                                                     <div key={r.key} className="flex items-center justify-between gap-4">
                                                                         <label className="text-[10px] font-bold text-slate-500 uppercase">{r.label}</label>
-                                                                        <input type="number" step="0.1" max="5" min="0" className="w-20 bg-white border border-gray-200 rounded p-1.5 text-xs text-center font-bold" value={collegeForm[r.key as keyof typeof collegeForm] || 0} onChange={e => setCollegeForm({...collegeForm, [r.key]: parseFloat(e.target.value)})} />
+                                                                        <input type="number" step="0.1" max="5" min="0" className="w-20 bg-white border border-gray-200 rounded p-1.5 text-xs text-center font-bold" value={(collegeForm[r.key as keyof University] as number) || 0} onChange={e => setCollegeForm({...collegeForm, [r.key]: parseFloat(e.target.value)})} />
                                                                     </div>
                                                                 ))}
                                                             </div>
@@ -4559,7 +4559,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                             type="text" 
                                             className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-orange-500 outline-none"
                                             value={editingApplication.lastExamStatus}
-                                            onChange={e => setEditingApplication({...editingApplication, lastExamStatus: e.target.value})}
+                                            onChange={e => setEditingApplication({...editingApplication, lastExamStatus: e.target.value as 'Passed' | 'Appearing'})}
                                         />
                                     </div>
                                     <div className="space-y-1">

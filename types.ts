@@ -325,4 +325,6 @@ export interface SiteSettings {
     coursesData?: Record<string, Course[]>;
     partners?: Partner[];
     sliderItems?: SliderItem[];
+    siteName?: string;
+    logoUrl?: string;
 }
