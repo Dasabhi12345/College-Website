@@ -45,6 +45,8 @@ const LoginPage: React.FC<LoginPageProps> = ({ onBack, onSignUpClick, onLoginSuc
             console.error(err);
             if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
                 setError('Invalid email or password.');
+            } else if (err.code === 'auth/operation-not-allowed') {
+                setError('Email/Password login is not enabled in Firebase. Please enable it in the Firebase Console under Authentication > Sign-in method.');
             } else {
                 setError('An error occurred during login. Please try again.');
             }
@@ -79,7 +81,11 @@ const LoginPage: React.FC<LoginPageProps> = ({ onBack, onSignUpClick, onLoginSuc
             }
         } catch (err: any) {
             console.error(err);
-            setError('Google login failed. Please try again.');
+            if (err.code === 'auth/operation-not-allowed') {
+                setError('Google login is not enabled in Firebase. Please enable it in the Firebase Console under Authentication > Sign-in method.');
+            } else {
+                setError('Google login failed. Please try again.');
+            }
         } finally {
             setIsLoading(false);
         }

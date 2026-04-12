@@ -65,6 +65,8 @@ const SignupPage: React.FC<SignupPageProps> = ({ onBack, onSignInClick, onSignup
             console.error(err);
             if (err.code === 'auth/email-already-in-use') {
                 setError('This email is already registered.');
+            } else if (err.code === 'auth/operation-not-allowed') {
+                setError('Email/Password signup is not enabled in Firebase. Please enable it in the Firebase Console under Authentication > Sign-in method.');
             } else {
                 setError('Signup failed. Please try again.');
             }
