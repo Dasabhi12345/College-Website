@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "University": {
+      "title": "University",
+      "description": "A university or college profile",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "shortName": { "type": "string" },
+        "fullTitle": { "type": "string" },
+        "location": { "type": "string" },
+        "accreditation": { "type": "string" },
+        "course": { "type": "string" },
+        "fees": { "type": "string" },
+        "rating": { "type": "string" },
+        "reviews": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "color": { "type": "string" },
+        "cvScore": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "draft"] }
+      },
+      "required": ["name", "shortName"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A user review for a college or mentor",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["pending", "approved", "spam"] },
+        "collegeId": { "type": "string" },
+        "mentorId": { "type": "string" }
+      },
+      "required": ["userName", "rating", "comment", "status"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the application",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "avatar": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "university_manager", "news_author", "data_analyst", "student", "mentor"] },
+        "city": { "type": "string" },
+        "joinedDate": { "type": "string", "format": "date" }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "CollegeApplication": {
+      "title": "CollegeApplication",
+      "description": "An application submitted by a student to a college",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "collegeId": { "type": "string" },
+        "collegeName": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected", "Waiting"] },
+        "date": { "type": "string", "format": "date" }
+      },
+      "required": ["userId", "collegeId", "fullName", "email", "status"]
+    },
+    "Mentor": {
+      "title": "Mentor",
+      "description": "A mentor profile",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "education": { "type": "string" },
+        "experience": { "type": "string" },
+        "rating": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["name", "role", "image"]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "A news article or media coverage",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "desc": { "type": "string" },
+        "source": { "type": "string" },
+        "image": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "draft"] }
+      },
+      "required": ["title", "desc", "source", "image"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "A discount coupon",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "description": { "type": "string" },
+        "discount": { "type": "string" },
+        "expiryDate": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["active", "expired"] }
+      },
+      "required": ["code", "discount", "expiryDate", "status"]
+    },
+    "FeatureItem": {
+      "title": "FeatureItem",
+      "description": "A site feature or highlight",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "icon": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "required": ["title", "description", "icon", "color"]
+    },
+    "SocialExperiment": {
+      "title": "SocialExperiment",
+      "description": "A social experiment video",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "views": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["title", "videoUrl", "thumbnail"]
+    },
+    "AppItem": {
+      "title": "AppItem",
+      "description": "A mobile app recommendation",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "logo": { "type": "string" },
+        "downloadUrl": { "type": "string" },
+        "rating": { "type": "string" }
+      },
+      "required": ["name", "description", "logo", "downloadUrl"]
+    },
+    "YoutubeLink": {
+      "title": "YoutubeLink",
+      "description": "A link to a YouTube video",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "thumbnail": { "type": "string" }
+      },
+      "required": ["title", "url", "thumbnail"]
+    },
+    "NewItem": {
+      "title": "NewItem",
+      "description": "A generic new item or update",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "link": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["title", "link", "date"]
+    },
+    "StaticPage": {
+      "title": "StaticPage",
+      "description": "A static content page",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "lastUpdated": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["published", "draft"] }
+      },
+      "required": ["slug", "title", "content", "status"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "A site notification",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "error", "promotion"] },
+        "scheduledTime": { "type": "string" },
+        "isSent": { "type": "boolean" }
+      },
+      "required": ["title", "message", "type", "scheduledTime", "isSent"]
+    },
+    "SEOSettings": {
+      "title": "SEOSettings",
+      "description": "SEO settings for a page",
+      "type": "object",
+      "properties": {
+        "page": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["page", "title", "description"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site settings",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string" },
+        "logoUrl": { "type": "string" }
+      }
+    },
+    "UserActivity": {
+      "title": "UserActivity",
+      "description": "A record of user activity",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["type", "title", "date", "status"]
+    }
+  },
+  "firestore": {
+    "/universities/{universityId}": { "schema": "University", "description": "Universities" },
+    "/reviews/{reviewId}": { "schema": "Review", "description": "Reviews" },
+    "/users/{userId}": { "schema": "User", "description": "Users" },
+    "/applications/{applicationId}": { "schema": "CollegeApplication", "description": "Applications" },
+    "/mentors/{mentorId}": { "schema": "Mentor", "description": "Mentors" },
+    "/news/{newsId}": { "schema": "NewsItem", "description": "News" },
+    "/coupons/{couponId}": { "schema": "Coupon", "description": "Coupons" },
+    "/features/{featureId}": { "schema": "FeatureItem", "description": "Features" },
+    "/socialExperiments/{experimentId}": { "schema": "SocialExperiment", "description": "Social Experiments" },
+    "/apps/{appId}": { "schema": "AppItem", "description": "Apps" },
+    "/youtubeLinks/{linkId}": { "schema": "YoutubeLink", "description": "Youtube Links" },
+    "/newItems/{itemId}": { "schema": "NewItem", "description": "New Items" },
+    "/staticPages/{pageId}": { "schema": "StaticPage", "description": "Static Pages" },
+    "/notifications/{notificationId}": { "schema": "AppNotification", "description": "Notifications" },
+    "/seo/{page}": { "schema": "SEOSettings", "description": "SEO Settings" },
+    "/settings/site": { "schema": "SiteSettings", "description": "Site Settings" },
+    "/activities/{activityId}": { "schema": "UserActivity", "description": "User Activities" }
+  }
+}
